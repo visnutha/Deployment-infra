@@ -1,6 +1,6 @@
 # Create Identity
 module "postgres_identity" {
-  source = "git::https://github.com/company/terraform-modules.git//managed-identity"
+  source = "https://github.com/visnutha/Core-CKM-Modules/tree/main/modules/managed-identity"
 
   name                = "postgres-mi-dev"
   location            = var.location
@@ -8,7 +8,7 @@ module "postgres_identity" {
 }
 # Create Key Vault and CMK
 module "postgres_cmk" {
-  source = "git::https://github.com/company/terraform-modules.git//keyvault"
+  source = "https://github.com/visnutha/Core-CKM-Modules/tree/main/modules/keyvault"
 
   keyvault_name       = "kv-dev-postgres001"
   key_name            = "postgres-cmk"
@@ -25,7 +25,7 @@ resource "azurerm_role_assignment" "postgres_crypto_user" {
 }
 # Create PostgreSQL with CMK
 module "postgres" {
-  source = "git::https://github.com/company/terraform-modules.git//postgresql-flexible-server"
+  source = "https://github.com/visnutha/Core-CKM-Modules/tree/main/modules/postgresql-flexible-server"
 
   server_name         = "postgres-dev-001"
   location            = var.location
